@@ -1,0 +1,71 @@
+# Configuration for Real-Time Risk Scoring System
+
+paths:
+  raw_data_dir: "data/raw"
+  processed_data_dir: "data/processed"
+  model_dir: "models"
+  best_model_path: "models/best_model.pkl"
+  scaler_path: "models/scaler.pkl"
+  shap_explainer_path: "models/shap_explainer.pkl"
+  shap_background_path: "models/shap_background.pkl"
+
+thresholds:
+  decline: 0.70          # Risk scores >= 0.70 are declined
+  manual_review: 0.20    # Risk scores between 0.20 and 0.70 are sent to manual review
+  # Risk scores < 0.20 are approved
+
+models:
+  logistic_regression:
+    max_iter: 1000
+    C: 0.1
+    random_state: 42
+  random_forest:
+    n_estimators: 100
+    max_depth: 10
+    random_state: 42
+    n_jobs: -1
+  xgboost:
+    n_estimators: 150
+    max_depth: 6
+    learning_rate: 0.1
+    random_state: 42
+    n_jobs: -1
+    eval_metric: "logloss"
+
+features:
+  numerical_cols:
+    - "Time"
+    - "Amount"
+  pca_cols:
+    - "V1"
+    - "V2"
+    - "V3"
+    - "V4"
+    - "V5"
+    - "V6"
+    - "V7"
+    - "V8"
+    - "V9"
+    - "V10"
+    - "V11"
+    - "V12"
+    - "V13"
+    - "V14"
+    - "V15"
+    - "V16"
+    - "V17"
+    - "V18"
+    - "V19"
+    - "V20"
+    - "V21"
+    - "V22"
+    - "V23"
+    - "V24"
+    - "V25"
+    - "V26"
+    - "V27"
+    - "V28"
+  engineered_cols:
+    - "TransactionHour"
+    - "LogAmount"
+    - "AmountZScore"
