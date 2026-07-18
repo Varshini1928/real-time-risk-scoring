@@ -196,45 +196,7 @@ python -m pytest tests/
 }
 ```
 
----
 
-## 📽️ 3–5 Minute Demo Video Script
 
-* **[0:00 - 0:30] Introduction & Architecture**
-  - "Hello! Today I am presenting the Real-Time Risk Scoring System for credit card fraud detection."
-  - "We have designed a two-tier containerized architecture. On the backend, we run a FastAPI microservice serving predictions under 50ms. On the frontend, a Streamlit dashboard built for risk analysts to evaluate transactions and inspect why our models classify transactions as fraudulent."
-* **[0:30 - 1:15] Training Pipeline & MLflow**
-  - "Here is our training script `train.py`. The script applies SMOTE balancing on our training split, trains Logistic Regression, Random Forest, and XGBoost, and saves the best model. Let's run the training..." *(Show command execution)*
-  - "We track experiments with MLflow, logging metrics like recall, precision, and PR-AUC. Since fraud detection requires zero-friction, we select our model based on F1-score and low False Positive Rates."
-* **[1:15 - 2:30] The Streamlit Dashboard in Action**
-  - "Now, let's look at the Streamlit dashboard running at localhost:8501."
-  - "We can enter transaction details manually, or load presets. Let's load the **✅ Normal Transaction** preset and evaluate risk..." *(Click evaluate)*
-  - "The API immediately returns a risk score of 0.01% with a green badge: **APPROVE**. The SHAP analysis on the right breaks down the positive and negative influences."
-  - "Now let's load a **🚨 Fraudulent Transaction** preset and evaluate..." *(Click evaluate)*
-  - "The badge changes to **DECLINE** with a 99.8% risk score. The SHAP chart shows V17 and V14 were the top features increasing risk."
-  - "Finally, we can load a **⚠️ Borderline Review** transaction, which outputs a **MANUAL_REVIEW** decision, prompting further human investigation."
-* **[2:30 - 3:15] Performance Analytics & Audit Log**
-  - "Under the **Model Analytics** tab, we view the production performance comparison showing F1, Precision, and Recall scores for each candidate model, helping compliance teams audit model decisions."
-  - "The **Scored Logs** tab stores a session-state log of all scored items, ready for audit exportation."
-* **[3:15 - 3:30] Conclusion**
-  - "With passing unit tests, full dockerization, and automated SHAP explanations, this system is ready for production integration. Thank you!"
 
----
 
-## slides 15-20 Slide Presentation Outline
-
-* **Slide 1**: Title Slide - Real-Time Risk Scoring System (Automated Decisioning for Credit Card Fraud).
-* **Slide 2**: The Fraud Challenge - Financial losses and the cost of customer friction (False Positives).
-* **Slide 3**: System Requirements - Standard hardware target (8GB RAM), latency limits (<3s), and model performance metrics.
-* **Slide 4**: System Architecture - Microservices breakdown (FastAPI and Streamlit dashboard linked in Docker).
-* **Slide 5**: The Dataset - Class imbalance (~0.172% fraud) and Kaggle schema replication.
-* **Slide 6**: Data Engineering - Custom feature generation (Hour, Log Amount, Z-score) and StandardScaler serialization.
-* **Slide 7**: Addressing Imbalance - Why standard classification fails; SMOTE training sampling.
-* **Slide 8**: Model Evaluation - Comparison of Logistic Regression, Random Forest, and XGBoost.
-* **Slide 9**: Experiment Tracking - MLflow runs logging parameters, artifacts, and target metrics.
-* **Slide 10**: Explainable AI - Integrating SHAP to solve the "black box" machine learning issue.
-* **Slide 11**: Real-Time API - FastAPI schemas, `/predict` post route, and `/health` monitoring.
-* **Slide 12**: Interactive Dashboard - Streamlit dashboard, presets loader, and risk decision cards.
-* **Slide 13**: Explainability UI - Presenting SHAP waterfall graphs to risk analysts in real-time.
-* **Slide 14**: Containerization - Docker Compose multi-service build and production-readiness.
-* **Slide 15**: Validation & Testing - Automated Pytest suites covering API inputs and data processing edge-cases.
